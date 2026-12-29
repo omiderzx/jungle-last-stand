@@ -84,7 +84,7 @@ for(let z of zombies){let dir=new THREE.Vector3(player.position.x-z.position.x,0
 document.querySelector('#timer').textContent=Math.max(0,Math.ceil(waveTime));
 if(waveTime<=0&&!upgradeOpen){zombies.forEach(z=>scene.remove(z));zombies=[];showUpgrade()}
 document.querySelector('#healthbar').style.width=hp+'%';
-const clock=new THREE.Clock();function animate(tms){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),t=tms/1000;update(dt,t);for(let i=0;i<trees.length;i++)trees[i].rotation.z=Math.sin(t*.18+i)*.0015;renderer.render(scene,camera)}animate(0);
+                      {const clock=new THREE.Clock();function animate(tms){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),t=tms/1000;update(dt,t);for(let i=0;i<trees.length;i++)trees[i].rotation.z=Math.sin(t*.18+i)*.0015;renderer.render(scene,camera)}animate(0);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script>
 </body></html>
